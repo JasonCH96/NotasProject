@@ -1,18 +1,18 @@
-import { Router } from "express";
-import Note from "../models/Note.js";
+import { Router } from 'express';
+import {
+  createNote,
+  getNotes,
+  getNoteById,
+  updateNote,
+  deleteNote
+} from '../controllers/note.controller.js';
 
 const router = Router();
 
-// Crear una nota
-router.post("/", async (req, res) => {
-  const note = await Note.create(req.body);
-  res.json(note);
-});
-
-// Obtener notas
-router.get("/", async (req, res) => {
-  const notes = await Note.find();
-  res.json(notes);
-});
+router.post('/', createNote);
+router.get('/', getNotes);
+router.get('/:id', getNoteById);
+router.put('/:id', updateNote);
+router.delete('/:id', deleteNote);
 
 export default router;

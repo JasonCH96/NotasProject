@@ -1,25 +1,25 @@
-import express from "express";
-import mongoose from "mongoose";
-import "dotenv/config";
+import express from 'express';
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import noteRoutes from './routes/note.routes.js';
+import testRoutes from './routes/test.routes.js';
 
-import noteRoutes from "./routes/note.routes.js";
+dotenv.config();
 
 const app = express();
+
 app.use(express.json());
 
-// Rutas
-app.use("/api/notes", noteRoutes);
+// rutas
+app.use('/api/notes', noteRoutes);
 
-// Ruta de prueba
-app.get("/", (req, res) => {
-  res.send("API funcionando ✔️");
-});
+app.use('/api/test', testRoutes);
 
-// Conexión a MongoDB
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB conectado"))
-  .catch((err) => console.error("Error al conectar:", err));
+  .then(() => console.log('MongoDB conectado'))
+  .catch(err => console.error(err));
 
-// Iniciar servidor
-app.listen(3000, () => console.log("Servidor corriendo en puerto 3000"));
+app.listen(3000, () => {
+  console.log('Servidor corriendo en puerto 3000');
+});
